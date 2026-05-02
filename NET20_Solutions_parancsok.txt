@@ -1,0 +1,621 @@
+R1 routeren kiadott parancsok:
+
+hostname R1
+no ip domain-lookup
+banner motd ^C Figyelem! Csak jogosult személyek használhatják ^C
+
+line console 0
+ password C@nsPassw!
+ login
+ exit
+
+enable secret AVilagLeghosszabbSzava01
+service password-encryption
+security passwords min-length 10
+
+ip domain-name net20solutions.com
+
+username admin secret Ci$co12345
+
+crypto key generate rsa modulus 1024
+
+line vty 0 4
+ login local
+ transport input ssh
+ exit
+
+interface GigabitEthernet0/0
+interface g0/0
+description Link to VLAN0
+ip address 192.168.0.1 255.255.255.248 
+no shutdown 
+
+
+interface GigabitEthernet0/0.1
+ encapsulation dot1Q 1 native
+ ip address 192.168.1.1 255.255.255.0
+
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.224
+
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.224
+
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.224
+
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.224
+
+interface GigabitEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.224
+
+interface GigabitEthernet0/0.60
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.224
+
+interface GigabitEthernet0/0.70
+ encapsulation dot1Q 70
+ ip address 192.168.70.1 255.255.255.128
+
+interface GigabitEthernet0/1
+description Link to INTERNET
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+
+ip dhcp excluded-address 192.168.10.1
+ip dhcp excluded-address 192.168.20.1
+ip dhcp excluded-address 192.168.30.1
+ip dhcp excluded-address 192.168.40.1
+ip dhcp excluded-address 192.168.50.1
+ip dhcp excluded-address 192.168.60.1
+ip dhcp excluded-address 192.168.70.1
+ip dhcp excluded-address 192.168.10.2
+ip dhcp excluded-address 192.168.20.2
+ip dhcp excluded-address 192.168.30.2
+ip dhcp excluded-address 192.168.40.2
+ip dhcp excluded-address 192.168.50.2
+ip dhcp excluded-address 192.168.60.2
+ip dhcp excluded-address 192.168.70.2
+
+ip dhcp pool LAN-POOL-10
+ network 192.168.10.0 255.255.255.224
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-20
+ network 192.168.20.0 255.255.255.224
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-30
+ network 192.168.30.0 255.255.255.224
+ default-router 192.168.30.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-40
+ network 192.168.40.0 255.255.255.224
+ default-router 192.168.40.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-50
+ network 192.168.50.0 255.255.255.224
+ default-router 192.168.50.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-60
+ network 192.168.60.0 255.255.255.224
+ default-router 192.168.60.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-70
+ network 192.168.70.0 255.255.255.128
+ default-router 192.168.70.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN10
+ address prefix 2001:db8:acad:10::/64 
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN20
+ address prefix 2001:db8:acad:20::/64 
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN30
+ address prefix 2001:db8:acad:30::/64 
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN40
+ address prefix 2001:db8:acad:40::/64
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN50
+ address prefix 2001:db8:acad:50::/64
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN60
+ address prefix 2001:db8:acad:60::/64 
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ipv6 dhcp pool VLAN70
+ address prefix 2001:db8:acad:70::/64 
+ dns-server 2001:4860:4860::8888
+ domain-name net20solutions.com
+
+ip access-list extended VLAN60-INTERNET-ONLY
+deny ip 192.168.60.0 0.0.0.255 192.168.0.0 0.0.255.255
+permit ip 192.168.60.0 0.0.0.255 any
+
+ip access-list extended VLAN10-TO-VLAN50
+permit ip 192.168.10.0 0.0.0.255 192.168.50.0 0.0.0.255
+deny ip 192.168.10.0 0.0.0.255 192.168.0.0 0.0.255.255
+permit ip 192.168.10.0 0.0.0.255 any
+
+
+
+
+R2 routeren kiadott parancsok:
+hostname R2
+no ip domain-lookup
+banner motd ^C Figyelem! Jogosulatlan hozzáférés TILOS! ^C
+
+line console 0
+ password C@nsPassw!
+ login
+ exit
+
+enable secret AVilagLeghosszabbSzava01
+service password-encryption
+security passwords min-length 10
+
+ip domain-name net20solutions.com
+
+username admin secret Ci$co12345
+
+crypto key generate rsa modulus 1024
+
+line vty 0 4
+ login local
+ transport input ssh
+ exit
+
+interface GigabitEthernet0/0.10
+ description Default Gateway Vlan 10
+ encapsulation dot1Q 10
+ ip address 192.168.10.3 255.255.255.224
+ standby version 2
+ standby 10 ip 192.168.10.1
+ standby 10 preempt
+
+interface GigabitEthernet0/0.20 
+ description Default Gateway Vlan 20
+ encapsulation dot1Q 20
+ ip address 192.168.20.3 255.255.255.224
+ standby 20 ip 192.168.20.1
+ standby 20 preempt
+
+interface GigabitEthernet0/0.30
+ description Default Gateway Vlan 30
+ encapsulation dot1Q 30
+ ip address 192.168.30.3 255.255.255.224
+ standby 30 ip 192.168.30.1
+ standby 30 preempt
+
+interface GigabitEthernet0/0.40
+ description Default Gateway Vlan 40
+ encapsulation dot1Q 40
+ ip address 192.168.40.3 255.255.255.224
+ standby 40 ip 192.168.40.1
+ standby 40 preempt
+
+interface GigabitEthernet0/0.50
+ description Default Gateway Vlan 50
+ encapsulation dot1Q 50
+ ip address 192.168.50.3 255.255.255.224
+ standby 50 ip 192.168.50.1
+ standby 50 preempt
+
+interface GigabitEthernet0/0.60
+ description Default Gateway Vlan 60
+ encapsulation dot1Q 60
+ ip address 192.168.60.3 255.255.255.224
+ standby 60 ip 192.168.60.1
+ standby 60 preempt
+
+interface GigabitEthernet0/0.70
+ description Default Gateway Vlan 70
+ encapsulation dot1Q 70
+ ip address 192.168.70.3 255.255.255.128
+ standby 70 ip 192.168.70.1
+ standby 70 preempt
+
+interface GigabitEthernet0/1
+ ip address 203.0.113.5 255.255.255.0
+ no shutdown
+
+
+ip dhcp excluded-address 192.168.10.1
+ip dhcp excluded-address 192.168.20.1
+ip dhcp excluded-address 192.168.30.1
+ip dhcp excluded-address 192.168.40.1
+ip dhcp excluded-address 192.168.50.1
+ip dhcp excluded-address 192.168.60.1
+ip dhcp excluded-address 192.168.70.1
+
+ip dhcp excluded-address 192.168.10.3
+ip dhcp excluded-address 192.168.20.3
+ip dhcp excluded-address 192.168.30.3
+ip dhcp excluded-address 192.168.40.3
+ip dhcp excluded-address 192.168.50.3
+ip dhcp excluded-address 192.168.60.3
+ip dhcp excluded-address 192.168.70.3
+
+
+ip dhcp pool LAN-POOL-10
+ network 192.168.10.0 255.255.255.224
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-20
+ network 192.168.20.0 255.255.255.224
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-30
+ network 192.168.30.0 255.255.255.224
+ default-router 192.168.30.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-40
+ network 192.168.40.0 255.255.255.224
+ default-router 192.168.40.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-50
+ network 192.168.50.0 255.255.255.224
+ default-router 192.168.50.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-60
+ network 192.168.60.0 255.255.255.224
+ default-router 192.168.60.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip dhcp pool LAN-POOL-70
+ network 192.168.70.0 255.255.255.128
+ default-router 192.168.70.1
+ dns-server 8.8.8.8
+ domain-name net20solutions.com
+
+ip access-list extended VLAN60-INTERNET-ONLY
+deny ip 192.168.60.0 0.0.0.255 192.168.0.0 0.0.255.255
+permit ip 192.168.60.0 0.0.0.255 any
+
+ip access-list extended VLAN10-TO-VLAN50
+permit ip 192.168.10.0 0.0.0.255 192.168.50.0 0.0.0.255
+deny ip 192.168.10.0 0.0.0.255 192.168.0.0 0.0.255.255
+permit ip 192.168.10.0 0.0.0.255 any
+
+
+
+
+
+SW-01 switchen kiadott parancsok:
+hostname SW-01
+no ip domain-lookup
+
+vlan 10
+ name Admin
+vlan 20
+ name IT
+vlan 30
+ name Cyber
+vlan 40
+ name Help
+vlan 50
+ name Server
+vlan 60
+ name G-WiFi
+vlan 70
+ name W-WiFi
+
+interface Vlan1
+ ip address 192.168.0.11 255.255.255.0
+ no shutdown
+
+
+interface range Fa0/22 - 23
+ channel-group 1 mode active
+
+interface Port-channel1
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface range Fa0/20 - 21
+ channel-group 2 mode active
+
+interface Port-channel2
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface GigabitEthernet0/2
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface range Fa0/4 - 8
+ switchport mode access
+ switchport access vlan 40
+
+interface range Fa0/9 - 18
+ switchport mode access
+ switchport access vlan 20
+
+interface range Fa0/9 - 12
+ switchport mode access
+ switchport access vlan 10
+interface range Fa0/20 - 23
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+spanning-tree vlan 1 priority 32768
+spanning-tree vlan 10 priority 24576
+spanning-tree vlan 20 priority 24576
+spanning-tree vlan 30 priority 24576
+spanning-tree vlan 40 priority 24576
+spanning-tree vlan 50 priority 24576
+spanning-tree vlan 60 priority 24576
+spanning-tree vlan 70 priority 24576
+
+interface range fa0/4-8
+switchport mode access
+switchport access vlan 40
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address sticky
+
+interface range fa0/9-18
+switchport mode access
+switchport access vlan 20
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address sticky
+
+
+
+
+
+SW-02 switchen kiadott parancsok:
+hostname SW-02
+no ip domain-lookup
+service password-encryption
+ip ssh version 2
+ip domain-name net20solutions.com
+
+enable secret AVilagLeghosszabbSzava01
+username admin secret Ci$co12345
+
+spanning-tree mode pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,20,30,40,50,60,70 priority 28672
+
+vlan 10
+ name Admin
+vlan 20
+ name IT
+vlan 30
+ name Cyber
+vlan 40
+ name Help
+vlan 50
+ name Server
+vlan 60
+ name G-Wifi
+vlan 70
+ name W-Wifi
+
+interface range Fa0/20 - 21
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 1 mode active
+
+interface Port-channel1
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface range Fa0/22 - 23
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 2 mode active
+
+interface Port-channel2
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface range Fa0/1 - 8
+ switchport access vlan 30
+ switchport mode access
+
+interface range Fa0/11 - 14
+ switchport access vlan 50
+ switchport mode access
+
+interface Fa0/20
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 1 mode active
+
+interface Fa0/21
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 1 mode active
+
+interface Fa0/22
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 2 mode active
+
+interface Fa0/23
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 2 mode active
+
+
+interface range fa0/11-14
+switchport mode access
+switchport access vlan 50
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address sticky
+
+interface range fa0/1-8
+switchport mode access
+switchport access vlan 30
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address sticky
+
+ip default-gateway 192.168.0.1
+
+banner motd ^C Figyelem! Jogosulatlan hozzaferes TILOS! ^C
+
+line con 0
+ password C@nsPassw!
+ login
+
+line vty 0 4
+ login local
+ transport input ssh
+
+line vty 5 15
+ login
+
+
+
+
+
+SW-03 switchen kiadott parancsok:
+
+hostname SW-03
+no ip domain-lookup
+service password-encryption
+ip ssh version 2
+ip domain-name net20solutions.com
+
+username admin secret Ci$co12345
+
+
+spanning-tree mode pvst
+spanning-tree extend system-id
+
+vlan 10
+ name Admin
+vlan 20
+ name IT
+vlan 30
+ name Cyber
+vlan 40
+ name Help
+vlan 50
+ name Server
+vlan 60
+ name G-Wifi
+vlan 70
+ name W-Wifi
+
+interface range Fa0/23 - 24
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 1 mode active
+
+interface Port-channel1
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface range Fa0/21 - 22
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+ channel-group 2 mode active
+
+interface Port-channel2
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40,50,60,70
+
+interface range Fa0/1 - 5
+ switchport access vlan 10
+ switchport mode access
+
+interface Fa0/14
+ switchport access vlan 60
+ switchport mode access
+
+interface Fa0/15
+ switchport access vlan 70
+ switchport mode access
+
+interface Fa0/16
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+
+interface Fa0/17
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 60,70
+
+
+ip default-gateway 192.168.0.1
+
+banner motd ^C Figyelem! Jogosulatlan hozzaferes TILOS! ^C
+
+line con 0
+ login
+
+line vty 0 4
+ login local
+ transport input ssh
+
+line vty 5 15
+ login
+
+
